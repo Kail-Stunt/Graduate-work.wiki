@@ -57,6 +57,7 @@ CommentMapper — Comment ↔ CommentResponse
 
 
 **Третий этап **
+
 Сводка изменений
 1. SecurityConfig — аутентификация через БД:
 
