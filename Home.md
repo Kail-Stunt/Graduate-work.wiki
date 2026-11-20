@@ -1,4 +1,5 @@
 Welcome to the Graduate-work wiki!
+
 **Первый этап**
 Внесённые исправления:
 #
@@ -52,6 +53,7 @@ UserMapper — User ↔ UserResponse
 AdMapper — Ad ↔ AdResponse, ExtendedAdResponse
 CommentMapper — Comment ↔ CommentResponse
 5. Сервисы обновлены для использования мапперов через конструкторный инъект
+
 
 
 **Третий этап **
