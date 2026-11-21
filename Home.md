@@ -75,3 +75,29 @@ STATELESS сессия, Basic Auth
 AdService.updateAd/removeAd/updateAdImage — проверка ad.getAuthor().getId().equals(author.getId())
 CommentService.updateComment/deleteComment — проверка comment.getAuthor().getId().equals(author.getId())
 4. GlobalExceptionHandler — добавлен handler для AccessDeniedException (возвращает 403 Forbidden)
+
+**Четвёртый этап**
+
+Реализация работы с картинками
+1. ImageController (/api/images): | Метод | Путь | Описание | |-------|------|----------| | POST | /api/images | Загрузка картинки (MultipartFile), возвращает filename | | GET | /api/images/{imageName} | Получение картинки по filename, отдаёт байты с правильным Content-Type | | DELETE | /api/images/{imageName} | Удаление картинки с диска |
+2. ImageService:
+
+storeImage(file) — валидация типа/расширения, сохранение в ./uploads/, возвращает filename
+getResource(imageName) — отдаёт Resource для чтения файла
+deleteImage(imageName) — удаляет файл с диска
+3. Как фронтенд работает с картинками:
+Сохранение:
+POST /api/images
+Content-Type: multipart/form-data
+Body: { file: <binary image> }
+Response: "a1b2c3d4-e5f6-7890-abcd-ef1234567890.jpg"
+Получение
+GET /api/images/a1b2c3d4-e5f6-7890-abcd-ef1234567890.jpg
+Response: <image bytes> with Content-Type: image/jpeg
+DTO поля image хранят filename (например a1b2c3d4-e5f6-7890-abcd-ef1234567890.jpg), фронтенд конкатенирует:
+http://localhost:8080/api/images/{image}
+Обновление картинок:
+
+Объявление: PATCH /ads/{id}/image (AdController → AdService → ImageService)
+Пользователь: PATCH /users/me/image (UserController → UserService → ImageService)
+Старая картинка удаляется с диска при обновлении
